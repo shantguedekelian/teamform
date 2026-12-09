@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from teamform!")
+"""teamform: assign club applicants to project teams."""
