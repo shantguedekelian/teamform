@@ -1,0 +1,3 @@
+option: cli
+repo: https://github.com/shantguedekelian/teamform
+page: https://shantguedekelian.github.io/teamform/
