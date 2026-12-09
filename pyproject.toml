@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Shant Guedekelian" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
     "pulp>=3.0,<4",
     "pyyaml>=6.0.4",
