@@ -1,0 +1,21 @@
+projects:
+  - name: Medical AI
+    min_size: 4
+    max_size: 6
+    keywords: [medical, health, healthcare, eeg, brain, disease]
+    skills: [python, pytorch]
+  - name: Finance Forecasting
+    min_size: 4
+    max_size: 6
+    keywords: [finance, forecasting, stock, fraud, risk, economics]
+    skills: [python, scikit-learn, sql]
+  - name: NLP Assistant
+    min_size: 4
+    max_size: 6
+    keywords: [nlp, language, chatbot, summarizing, caption]
+    skills: [python, hugging face, pytorch]
+  - name: Vision and Sports
+    min_size: 4
+    max_size: 6
+    keywords: [vision, sports, video, robot, tracking]
+    skills: [python, opencv]
