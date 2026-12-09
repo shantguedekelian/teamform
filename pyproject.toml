@@ -1,0 +1,25 @@
+[project]
+name = "teamform"
+version = "0.1.0"
+description = "Assign club applicants to project teams from a Google Form CSV export"
+readme = "README.md"
+authors = [
+    { name = "Shant Guedekelian" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pulp>=4.3.1",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+teamform = "teamform:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
