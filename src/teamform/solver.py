@@ -26,6 +26,9 @@ from .errors import TeamformError
 from .models import Applicant, Project
 from .scoring import Match, match
 
+# PuLP 3.x warns about APIs removed in 4.0; we pin pulp<4, so hide the noise.
+warnings.filterwarnings("ignore", category=DeprecationWarning, message=r".*(PuLP 4|PULP_CBC_CMD).*")
+
 ASSIGN_BONUS = 1.0
 BALANCE_WEIGHT = 0.5
 YEAR_WEIGHT = 1.0
@@ -100,10 +103,7 @@ def assign(applicants: list[Applicant], projects: list[Project]) -> Assignment:
             in_year = pulp.lpSum(x[i, j] for i in range(n) if applicants[i].year == year)
             model += biggest[j] >= in_year, f"year_{j}_{year}"
 
-    with warnings.catch_warnings():
-        # PuLP 3.x warns that PULP_CBC_CMD goes away in 4.0; we pin pulp<4
-        warnings.simplefilter("ignore", DeprecationWarning)
-        model.solve(pulp.PULP_CBC_CMD(msg=False, threads=1))
+    model.solve(pulp.PULP_CBC_CMD(msg=False, threads=1))
     status = pulp.LpStatus[model.status]
     if status != "Optimal":
         raise TeamformError(
